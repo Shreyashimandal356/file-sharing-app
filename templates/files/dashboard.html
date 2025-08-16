@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard • File Sharing{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">My Files</h1>
+  <a href="{% url 'upload' %}" class="btn btn-primary">Upload</a>
+</div>
+{% if my_docs %}
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead><tr><th>Title</th><th>Size</th><th>Uploaded</th><th></th></tr></thead>
+    <tbody>
+      {% for d in my_docs %}
+      <tr>
+        <td><a href="{% url 'detail' d.pk %}">{{ d.title }}</a></td>
+        <td>{{ d.size|filesizeformat }}</td>
+        <td>{{ d.created_at|date:"Y-m-d H:i" }}</td>
+        <td><a class="btn btn-sm btn-outline-secondary" href="{% url 'download' d.pk %}">Download</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <p class="text-muted">No files yet.</p>
+{% endif %}
+
+<h2 class="h4 mt-5">Shared with me</h2>
+{% if shared_docs %}
+<ul class="list-group">
+  {% for d in shared_docs %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+        <a href="{% url 'detail' d.pk %}">{{ d.title }}</a>
+        <div class="small text-muted">Owner: {{ d.owner.username }}</div>
+      </div>
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'download' d.pk %}">Download</a>
+    </li>
+  {% endfor %}
+</ul>
+{% else %}
+  <p class="text-muted">Nothing here.</p>
+{% endif %}
+{% endblock %}

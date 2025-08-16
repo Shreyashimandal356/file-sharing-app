@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Share • File Sharing{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Share "{{ doc.title }}"</h1>
+<div class="row">
+  <div class="col-md-8">
+    <div class="card card-body">
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if link_mode %}
+          <button class="btn btn-success">Save link settings</button>
+        {% else %}
+          <button class="btn btn-primary">Share</button>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
